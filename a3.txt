@@ -1110,8 +1110,8 @@ document.querySelectorAll(".tv .tvx").forEach(b=>b.onclick=()=>tvShow(""));
 const SRV=window.SRV=(function(){
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const LOCAL=(location.protocol==="file:"||location.hostname==="localhost"||location.hostname==="127.0.0.1");
-const URL_=(LOCAL&&LS("hs_api"))||"https://pnurxofsgphkdjpwwjph.supabase.co";
-const KEY="sb_publishable_WlkYtSLoRCZ-TmF7zTnu9g_NsUyq-mF";
+const URL_=(window.HS_CONFIG&&window.HS_CONFIG.apiUrl)||(window.HS_API_URL)||LS("hs_api")||"";
+const KEY=(window.HS_CONFIG&&window.HS_CONFIG.apiKey)||(window.HS_API_KEY)||LS("hs_key")||"";
 let sess=null,skew=0,booted=false,busy=0;
 try{const s0=LS("hs_sess");if(s0&&s0!=="null")sess=JSON.parse(s0)}catch(e){sess=null}
 const cyrb=(s,seed)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0")};
@@ -1261,7 +1261,7 @@ function apply(st){
     if(aw_)setTimeout(()=>window.__gShow&&window.__gShow(G),600)}}}catch(e){}
   return st}
 const ME={name:"",tribe:null,newEnemies:0,newNotifs:0};
-async function sync(){try{return await call("get_state",{})}catch(e){if(e.message==="unauthorized_origin"){try{document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هامور شابك</title><style>html,body{margin:0;height:100%;background:#2b1d12;display:flex;align-items:center;justify-content:center;font-family:sans-serif}.pb{max-width:420px;padding:28px;text-align:center;color:#f1d79a;border:3px solid #caa153;border-radius:12px;background:rgba(0,0,0,.25)}.pb h1{font-size:20px;margin:0 0 14px}.pb p{font-size:15px;line-height:1.8;margin:0 0 18px;color:#e9d7a6}.pb a{display:inline-block;background:#caa153;color:#2b1d12;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none}</style></head><body><div class="pb"><h1>⚠️ نسخة غير رسمية</h1><p>هذه نسخة غير مصرح بها من لعبة هامور شابك. يرجى الدخول من الرابط الرسمي.</p><a href="https://hamour-shabik.github.io/Hamour-Shabik-Fra/">فتح الرابط الرسمي</a></div></body></html>');}catch(x){}try{document.close();}catch(x){}try{window.stop();}catch(x){}return}if(e.message==="not_logged_in"||e.status===401||e.status===403)loginUI();throw e}}
+async function sync(){try{return await call("get_state",{})}catch(e){if(e.message==="not_logged_in"||e.status===401||e.status===403)loginUI();throw e}}
 /* ---- شاشة الدخول ---- */
 function loginUI(msg0){try{window.__payCoverOff&&window.__payCoverOff()}catch(_e){}
   let o=document.getElementById("hsLogin");if(o)o.remove();
