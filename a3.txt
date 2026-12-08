@@ -2734,5 +2734,7 @@ window.angFly=function(ms){
 window.angFade=function(W){if(!W||W.done)return;W.done=1;const f=W.el.animate([{opacity:1},{opacity:0}],{duration:700,easing:"ease-out",fill:"forwards"});f.onfinish=()=>W.el.remove();f.oncancel=()=>W.el.remove()};
 window.angKill=function(W){if(W){W.done=1;try{W.el.remove()}catch(e){}}};
 })();
-</script></body>
+</script>
+<script src="https://hamour-api.ccx1357.workers.dev/save-client.js"></script>
+</body>
 </html>
